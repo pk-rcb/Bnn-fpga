@@ -1,135 +1,244 @@
 # Design and Performance Evaluation of Binarized Neural Networks on FPGA
 
-FPGA Station internship project, December 2026.
+**FPGA Station Internship · December 2026**
 
-A parameterized Binarized Neural Network inference accelerator for eight datasets and four fully connected hidden-layer configurations: 64–32, 128, 256 and 256–128. The common RTL uses signed first-layer accumulation, binary weights and hidden activations, folded batch-normalization thresholds, XNOR/popcount in subsequent layers, and argmax classification.
+This project investigates how Binarized Neural Networks (BNNs) can be mapped onto FPGA hardware and how different network sizes affect classification accuracy, inference latency, resource utilization and power. Starting with a GAS-specific combinational accelerator, the design evolved into a layer-wise pipelined implementation and finally a parameterized, tiled accelerator benchmarked across **eight datasets and four fully connected architectures (32 configurations)**.
 
-## Repository structure
+The project connects PyTorch training, fixed-point conversion, Verilog design, functional verification, Vivado implementation and comparative performance analysis. The reported hardware results are obtained from RTL simulation and post-route Vivado analysis, not physical board measurements.
 
-| Folder | Contents |
-|---|---|
-| [SOFTWARE](SOFTWARE/) | PyTorch training and dataset audit notebooks, conversion/verification and CPU benchmark scripts, saved checkpoints and trained parameters, dataset metadata and download instructions |
-| [HARDWARE](HARDWARE/) | Common Verilog core, [32 named Verilog configurations](HARDWARE/configurations/), SystemVerilog testbench, XDC constraints, Vivado scripts, all 32 sets of COE/MEM files and golden vectors; [original GAS V1/V2](HARDWARE/GAS_Reference/) |
-| [RESULTS](RESULTS/) | Consolidated benchmark results, supporting result CSVs for analysis, figures and selected original Vivado reports in one ZIP |
-| [Internship report draft](Internship_Report_DRAFT.pdf) | Preliminary report; replace with the approved final PDF before submission |
+**Start here:** [Repository structure](#repository-structure) · [Design evolution](#design-evolution) · [Reproduction guide](#reproduction-guide) · [Results](#results)
 
-The [original GAS V1 combinational and V2 pipelined prototypes](HARDWARE/GAS_Reference/) are preserved as source-only historical designs, including their original ROM IP definitions, constraints, testbenches and V2 reports. Their hardware results are separate from the final 32-configuration tiled benchmark. Exploratory V3 Zynq/Vitis work is excluded. The preserved GAS 64–32 integer baseline is included in HARDWARE/parameters/baseline. The main benchmark does not depend on the historical projects.
+## Design evolution
 
-## Results
+| Stage | Design | Purpose and outcome |
+| --- | --- | --- |
+| 1. Software reference | GAS BNN, 19 → 64 → 32 → 10 | Train the network, verify binary weights and activations, and export a frozen integer reference. |
+| 2. V1 — Combinational | GAS-specific parallel FC datapath | Establish correct layer computations, Argmax, parameter loading and end-to-end classification. |
+| 3. V2 — Pipelined | Register the outputs of successive FC layers | Break the long combinational network path into stages; one sample is in flight at a time. |
+| 4. Generalized accelerator | Parameterized, tiled and partially parallel BNN | Reuse arithmetic across neuron groups and feature tiles instead of fully unrolling larger networks. |
+| 5. Batch benchmarking | Independent Vivado runs for 32 configurations | Automate simulation, synthesis, placement and routing, power estimation and report collection. |
 
-- 32 configurations, all independently verified by full RTL simulation.
-- 292,144 model/test pairs; zero integer Python–RTL prediction mismatches.
-- 5 class differences against the original archived PyTorch predictions (99.9983% pooled agreement).
-- 32 routed configurations meeting internal timing at the 100 MHz target on xczu7ev-ffvc1156-2-e.
-- 32 audited Vivado vectorless power estimates, medium confidence.
+The original [V1 combinational](HARDWARE/GAS_Reference/V1_Combinational/) and [V2 pipelined](HARDWARE/GAS_Reference/V2_Pipelined/) designs preserve the separate FC, datapath, controller, Argmax and parameter-memory modules, testbenches, COE files and ROM IP definitions. The original [V2 reports](HARDWARE/GAS_Reference/V2_Pipelined/reports/) are retained as development evidence. Their timing and resource figures must not be mixed with those of the final tiled accelerator.
 
-See [complete results](RESULTS/benchmark_complete.csv) for per-configuration software/RTL accuracy, CPU/core inference latency, LUTs, FFs, CLBs, BRAM tiles, DSPs, timing and estimated power.
+### Final inference architecture
 
-![Accuracy comparison](RESULTS/figures/01_accuracy.png)
-![Latency comparison](RESULTS/figures/02_latency.png)
+```text
+CSV dataset → preprocessing → BNN training → integer parameter export
+                                                   │
+                   ┌───────────────────────────────┘
+                   ▼
+     16-bit fixed-point input
+                   │
+                   ▼
+     FC1: signed add/subtract → threshold → binary activation
+                   │
+                   ▼
+     Optional FC2: XNOR/popcount → threshold → binary activation
+                   │
+                   ▼
+     Output FC: binary dot product + fixed-point bias
+                   │
+                   ▼
+     Argmax → predicted class
+```
 
-Hardware latency is derived from verified RTL cycle counts at the implemented target clock, not measured on a physical board. CPU latency is a separately measured single-thread, batch-1 preprocessed inference benchmark on AMD EPYC 7B12. Power is post-route vectorless estimated on-chip power, not measured board power. Five power runs used the documented 1.01 rather than 1.0 start-probability numerator to satisfy Vivado's activity consistency rule. The script replays those cases.
+- Binary weights and hidden activations are represented by −1 and +1; batch normalization and sign activation are folded into integer threshold comparisons.
+- The first layer accepts 16-bit numerical features, whereas subsequent layers use binary activations.
+- The architecture uses eight parallel neuron-processing lanes and tiles of 16 numerical or 32 binary input features. Registered ROM access, balanced adder trees and accumulation reuse hardware across tiles.
+- [bnn_benchmark_core.v](HARDWARE/rtl/bnn_benchmark_core.v) implements network control, layer connections and Argmax; [bnn_tiled_layer.v](HARDWARE/rtl/bnn_tiled_layer.v) implements the shared layer datapath, local FSM and ROMs.
+- Each of the 32 [configuration tops](HARDWARE/configurations/) fixes its own network dimensions, precision and trained ROM data. Batch benchmarking runs these designs separately; it does not instantiate 32 networks on a single device.
 
-## Datasets and training
+## Datasets and models
+
+All eight datasets are evaluated using the fully connected hidden-layer sizes **64–32, 128, 256 and 256–128**. Input and output dimensions are dataset-specific.
 
 | Dataset | Samples | Features | Classes |
-|---|---:|---:|---:|
-| GAS | 5,531 | 19 | 10 |
+| --- | ---: | ---: | ---: |
 | bcdata | 569 | 30 | 2 |
 | digits | 1,797 | 64 | 10 |
+| gas | 5,531 | 19 | 10 |
+| MPJA_HAD | 345,600 | 34 | 6 |
 | sonar | 208 | 60 | 2 |
 | statlog_heart | 270 | 13 | 2 |
 | titanic | 891 | 7 | 2 |
-| UCIHAR | 10,299 | 561 | 6 |
-| MPJA_HAD | 345,600 | 34 | 6 |
+| ucihar | 10,299 | 561 | 6 |
 
-Raw CSVs are not included. **[Download the datasets from Google Drive](https://drive.google.com/drive/folders/126yEYNmUm800uCLty8qTvcnNgqz-000g?usp=sharing)** and follow the [dataset setup instructions](SOFTWARE/datasets/README.md). Saved train protocol metadata, checkpoints and numerical parameters are in SOFTWARE/models; raw inputs for retraining must be obtained separately. The archived GAS 64–32 model is not retrained as part of this benchmark; both original training and verified checkpoints are now included in [SOFTWARE/models/gas/64-32](SOFTWARE/models/gas/64-32/), alongside the frozen integer parameters and golden vectors in HARDWARE. Data provenance and permission to share derived test/validation arrays must be confirmed before public release.
+**[Download datasets from Google Drive](https://drive.google.com/drive/folders/126yEYNmUm800uCLty8qTvcnNgqz-000g?usp=sharing).** Raw CSVs are not committed. See [dataset setup](SOFTWARE/datasets/README.md) for names and checksums.
 
-The [training notebook](SOFTWARE/bnn_training.ipynb) fits normalization and learns binary weights (straight-through estimator), using Adam, a 100-epoch maximum and early stopping; GAS retains the legacy training-pool preprocessing, while other datasets fit on actual training subsets. Row-level HAR splits cannot establish subject-independent performance. Configure the project root if running notebooks in Colab. The original metadata records exact source hashes, versions and model-specific metrics.
+The training protocol uses Adam (learning rate 0.001), a 100-epoch maximum, early stopping (patience 15), seed 42, a 20% test split and validation on 15% of the remaining training pool. Batch size is 64, or 1024 for MPJA_HAD. The original GAS 64–32 checkpoint (best epoch 33) is preserved, not retrained; it retains its legacy split/preprocessing protocol. See the [training notebook](SOFTWARE/bnn_training.ipynb) and per-model metadata for the exact settings.
 
-## Reproduce the benchmark
+## Repository structure
 
-### Setup
-
-With Python 3.10+:
-```bash
-python -m pip install numpy
+```text
+BNN_FPGA_Benchmark/
+├── SOFTWARE/
+│   ├── datasets/               # Dataset download instructions and metadata
+│   ├── models/                 # Trained checkpoints, predictions and metrics
+│   ├── dataset_audit.ipynb
+│   ├── bnn_training.ipynb
+│   ├── convert_bnn_integer.py
+│   ├── verify_integer_export.py
+│   ├── benchmark_cpu.py
+│   └── requirements.txt
+├── HARDWARE/
+│   ├── rtl/                    # Shared tiled layer and network core
+│   ├── configurations/         # Four individual Verilog tops per dataset
+│   ├── parameters/             # COE/MEM, tile ROMs and golden references
+│   ├── tb/                     # Self-checking SystemVerilog testbench
+│   ├── constraints/            # 100 MHz clock constraint
+│   ├── scripts/                # Python/Tcl batch experiment automation
+│   └── GAS_Reference/
+│       ├── V1_Combinational/
+│       ├── V2_Pipelined/
+│       └── restore_project.py
+├── RESULTS/                    # Tables, plots and original Vivado reports
+├── Internship_Report_DRAFT.pdf
+├── README.md
+└── .gitignore
 ```
 
-To run training notebooks, CPU benchmark and figures, also install:
+**Key entry points:** [trained models](SOFTWARE/models/) · [original GAS checkpoints](SOFTWARE/models/gas/64-32/) · [integer parameters and golden data](HARDWARE/parameters/) · [self-checking testbench](HARDWARE/tb/tb_bnn_benchmark.sv) · [batch scripts](HARDWARE/scripts/) · [historical GAS designs](HARDWARE/GAS_Reference/) · [original Vivado evidence](RESULTS/Vivado_Reports.zip)
+
+## Reproduction guide
+
+### 1. Environment
+
+- Python 3.10 or later, NumPy, PyTorch, scikit-learn and Jupyter.
+- Vivado 2026.2 with Zynq UltraScale+ device support; target **xczu7ev-ffvc1156-2-e (ZCU104)** and 100 MHz clock.
+- A physical FPGA is not required for simulation or out-of-context implementation.
+
+Run commands from the repository root unless stated otherwise:
+
 ```bash
 python -m pip install -r SOFTWARE/requirements.txt
 ```
 
-### 1. Verify/rebuild saved integer exports (no retraining required)
+On Windows, load the Vivado environment in Command Prompt (adjust the installation path if necessary):
 
-Run from repository root:
-```bash
-python SOFTWARE/verify_integer_export.py HARDWARE/parameters
-python SOFTWARE/convert_bnn_integer.py --training SOFTWARE/models --output reproduced/parameters --baseline-coe HARDWARE/parameters/baseline/GAS_BNN_COE.zip --baseline-golden HARDWARE/parameters/baseline/GAS_golden_test_vectors.npz
-```
-
-Rebuilding requires a new/empty output directory. Original exports are untouched. The integer verifier compares packed files and NPZ data and spot-checks signed integer math.
-
-### 2. Generate and simulate RTL
-
-Load Vivado 2026.2 settings in the shell, e.g. on Windows:
 ```bat
 call "C:\AMDDesignTools\2026.2\Vivado\settings64.bat"
 ```
 
-Then from project root:
+### 2. Software training (optional)
+
+To verify the archived benchmark, skip retraining: the trusted checkpoints and exported parameters are already included.
+
+To recreate training, download the CSVs into `SOFTWARE/datasets/` and run the audit notebook followed by the training notebook. Set `BNN_PROJECT_ROOT` to the repository path when running outside the root or SOFTWARE folder. In the training configuration cell, set `RUN_DATASETS = ALL_DATASETS.copy()` to train all cases. The notebook imports the original GAS 64–32 baseline and writes new outputs under `reproduced/training_v1/`.
+
+### 3. Integer parameter conversion and verification
+
+Verify the supplied integer exports:
+
+```bash
+python SOFTWARE/verify_integer_export.py HARDWARE/parameters
+```
+
+Rebuild the hardware-compatible export from the archived models, without overwriting the delivered memories:
+
+```bash
+python SOFTWARE/convert_bnn_integer.py --training SOFTWARE/models --output reproduced/parameters --baseline-coe HARDWARE/parameters/baseline/GAS_BNN_COE.zip --baseline-golden HARDWARE/parameters/baseline/GAS_golden_test_vectors.npz
+```
+
+Use a new/empty output directory. To convert newly trained models, point `--training` at `reproduced/training_v1` instead.
+
+### 4. Recreate the initial GAS designs (V1/V2)
+
+```bash
+python HARDWARE/GAS_Reference/restore_project.py V1_Combinational
+python HARDWARE/GAS_Reference/restore_project.py V2_Pipelined
+```
+
+Open the printed `.xpr` paths in Vivado. Recreate ROM IP output products and reset/re-run as required. The corresponding full-test simulation tops are `tb_dataset_evaluation_top` and `tb_dataset_evaluation_top_pipelined`; their design tops are `dataset_evaluation_top` and `dataset_evaluation_top_pipelined`. See the [historical design instructions](HARDWARE/GAS_Reference/README.md).
+
+### 5. Generate and verify the final accelerator
+
+Start with an eight-sample GAS 64–32 smoke test:
+
 ```bash
 cd HARDWARE
 python scripts/generate_cases.py --samples 8
 python scripts/check_generated_cases.py
 python scripts/run_all.py sim --dataset gas --architecture 64-32
+```
+
+The expected latency for this configuration is **89 clock cycles**. Then generate full test cases and automate all 32 runs:
+
+```bash
 python scripts/generate_cases.py --samples 0
 python scripts/run_all.py sim
 ```
 
-The first pilot uses 8 samples and checks 89 cycles. The automated flow generates location-specific wrappers in the ignored `HARDWARE/generated` directory. For direct reuse, the repository also includes all 32 individually named, portable Verilog tops in [HARDWARE/configurations](HARDWARE/configurations/) with their corresponding packed tile ROMs in `HARDWARE/parameters/<dataset>/<architecture>/tiles`. Regenerate these portable sources from the repository root with `python HARDWARE/scripts/export_configurations.py`. See the configuration README for manual use. Full MPJA_HAD simulation may take substantial time. The software tiling check is separate from HDL simulation.
+The testbench checks the hidden layers, output logits, predicted class, handshake and cycle latency against the integer Python references. Full MPJA_HAD simulation may take substantial time. The generated wrappers and build folders are ignored by Git; the portable named tops are separately included for manual inspection and use.
 
-### 3. Implementation and power
+### 6. Batch implementation and power
 
-Still inside HARDWARE:
+Still in `HARDWARE/`:
+
 ```bash
 python scripts/run_all.py impl
 python scripts/collect_results.py
 python scripts/run_power_all.py
 ```
 
-New reports are under HARDWARE/reports and HARDWARE/power_reports. Review route status and setup/hold/pulse slack, and compare utilization between implementation and power runs. Use --skip-completed only with unchanged settings when resuming.
+These commands run synthesis, placement and routing, extract timing and resource utilization, and generate post-route vectorless power estimates. Fresh outputs appear under `reports/`, `power_reports/` and `logs/`. Inspect timing closure and routing status rather than treating the completion of implementation alone as a pass. Resume with `--skip-completed` on the batch run commands only when configurations and settings have not changed.
 
-### 4. CPU benchmark
+### 7. CPU latency and archived result analysis
 
-From repository root:
-```bash
-python SOFTWARE/benchmark_cpu.py --training-root SOFTWARE/models --dataset gas --architecture 128 --output reproduced/cpu_pilot.csv
-```
-
-To remeasure GAS 64–32 using the original supplied checkpoint:
+Return to the repository root. Measure batch-1, single-thread CPU inference (all 32 cases):
 
 ```bash
-python SOFTWARE/benchmark_cpu.py --training-root SOFTWARE/models --dataset gas --architecture 64-32 --gas-checkpoint SOFTWARE/models/gas/64-32/GAS_BNN_verified.pth --output reproduced/cpu_gas.csv
+python SOFTWARE/benchmark_cpu.py --training-root SOFTWARE/models --gas-checkpoint SOFTWARE/models/gas/64-32/GAS_BNN_verified.pth --output reproduced/cpu_latency.csv
 ```
 
-For all cases, use `--dataset all --architecture all` with the same checkpoint. The archived complete CPU timing results are already available in RESULTS.
+To independently rebuild the **archived** tables and graphs:
 
-### 5. Archived result reproduction
-
-From project root:
 ```bash
 python RESULTS/build_analysis.py RESULTS/benchmark_hardware_results.csv HARDWARE/parameters/quantization_results.csv RESULTS/Vivado_Reports.zip reproduced/analysis
 python RESULTS/merge_metrics.py
 ```
 
-The selected original implementation/power reports are bundled in [Vivado_Reports.zip](RESULTS/Vivado_Reports.zip); analysis scripts read them directly. They include full RTL passes, routed timing/utilization, DRC, routing status, power reports and power-run assumptions. Fresh runs write separately and cannot silently reuse archived PASS markers. The consolidated output is reproduced/benchmark_complete.csv.
+Analysis writes to `reproduced/` and checks the archived source reports. It does not silently mix fresh runs with the archived experiment. CPU timing on another computer may differ; compare the execution methods as well as latency values.
 
-## Package check
+## Results
 
-After relocating to these three folders, verification again passed 32 configurations, 292,144 prediction memory records and 592 file/array checks. All 448 rebuilt MEM/COE files matched the archives byte-for-byte; software tiling matched 256 reference records across 32 configurations. Both result analysis tables matched their original values. Vivado itself was not rerun in the packaging environment; archived original Vivado reports provide the hardware evidence. The restored historical source and ROM dependencies were checked separately; see GAS_Reference. Both recovered checkpoint state dictionaries were identical and reproduced all 1,107 archived GAS predictions in a NumPy forward-pass check.
+| Benchmark metric | Result |
+| --- | ---: |
+| Fully simulated configurations | 32/32 |
+| Total model/test pairs evaluated | 292,144 |
+| Integer Python–RTL prediction agreement | 100% (zero mismatches) |
+| Original PyTorch–RTL prediction agreement | 99.9983% (5 differences) |
+| Routed configurations meeting 100 MHz internal timing | 32/32 |
+| RTL core latency at 100 MHz | 0.76–14.87 µs |
+| Post-route LUT utilization | 1,720–8,103 LUTs |
+| Estimated total on-chip power | 0.603–0.789 W |
 
-## Before submitting
+The GAS example illustrates how model size changes accuracy and hardware cost within the final tiled architecture:
 
-Replace the draft PDF with the final report; verify that reviewers can access the linked Google Drive folder; confirm dataset sharing rights and assigned FPGA Station project folder name. Use the official [FPGA Station](https://github.com/koushikkalyani/FPGA-station) contribution guide to fork, add the project under Project-depot, commit and open a PR.
+| Hidden layers | Software / RTL accuracy (%) | Core cycles | Core latency (µs) | LUTs | BRAM tiles | Est. power (W) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64–32 | 97.29 / 97.29 | 89 | 0.89 | 5,154 | 4.5 | 0.622 |
+| 128 | 98.10 / 98.10 | 117 | 1.17 | 4,712 | 3.0 | 0.665 |
+| 256 | 99.19 / 99.19 | 221 | 2.21 | 4,848 | 5.0 | 0.677 |
+| 256–128 | 99.64 / 99.64 | 407 | 4.07 | 5,344 | 7.0 | 0.697 |
+
+![Test accuracy across datasets](RESULTS/figures/01_accuracy.png)
+
+![Inference latency at 100 MHz](RESULTS/figures/02_latency.png)
+
+**[View the full 32-configuration comparison](RESULTS/benchmark_complete.csv)** — includes software and RTL accuracy, CPU and core latency, LUTs, CLBs, FFs, BRAM, DSPs, timing slack and estimated power. Additional [resource](RESULTS/figures/03_resources.png), [accuracy–latency](RESULTS/figures/04_accuracy_latency.png) and [timing](RESULTS/figures/05_timing.png) figures are available.
+
+### Interpretation and scope
+
+- Integer Python–RTL agreement is distinct from ground-truth accuracy and from the original PyTorch agreement. Quantization caused five prediction differences across all configurations.
+- Hardware latency is verified RTL cycles divided by the 100 MHz target clock, not measured board or end-to-end transfer latency. CPU latency is separately measured on AMD EPYC 7B12 using preprocessed batch-1 inference.
+- Power is a post-route vectorless **estimate**, with medium confidence, not board-measured consumption. Five cases used the documented adjusted start-probability assumption; see [power audit](RESULTS/power_audit.csv).
+- The HAR splits are row-level, not subject-independent tests. Raw CSVs are linked externally; verify dataset permissions before redistributing derived vectors.
+- The historical project restoration and additional portable Verilog wrappers were checked for source/parameter consistency; original Vivado reports, not new packaging-time Vivado runs, provide the hardware evidence.
+
+## Conclusion
+
+The project demonstrates a complete and reproducible path from trained BNN models to verified FPGA inference. The initial GAS experiments establish the foundation, while the parameterized tiled design makes systematic accuracy, latency, area and power comparisons across diverse datasets and model sizes practical. The complete benchmark, including the original hardware evidence and trained parameters, is preserved for independent evaluation.
+
+---
+
+*Developed as part of the FPGA Station internship. The accompanying internship report documents the methodology, architecture and results in greater detail.*
