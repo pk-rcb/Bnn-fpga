@@ -1,6 +1,6 @@
 # Design and Performance Evaluation of Binarized Neural Networks on FPGA
 
-**FPGA Station Internship · December 2026**
+
 
 This project investigates how Binarized Neural Networks (BNNs) can be mapped onto FPGA hardware and how different network sizes affect classification accuracy, inference latency, resource utilization and power. Starting with a GAS-specific combinational accelerator, the design evolved into a layer-wise pipelined implementation and finally a parameterized, tiled accelerator benchmarked across **eight datasets and four fully connected architectures (32 configurations)**.
 
