@@ -1,0 +1,68 @@
+{
+  "protocol": "binarized_network_training_v1",
+  "dataset": "bcdata",
+  "source_sha256": "34c08bace6c93bed2ec5f8d7f0a0f0fe48035e42f544700486092fe1589ee2e1",
+  "seed": 42,
+  "test_fraction": 0.2,
+  "validation_fraction_of_train_pool": 0.15,
+  "fit_scope": "actual_train_only",
+  "features": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29"
+  ],
+  "labels": [
+    0,
+    1
+  ],
+  "gas_reference_sha256": null,
+  "split_order_sha256": "d717e540bdd6ea5130c26ef34eeb28b509c9e2028a28dba1162645b635935a37",
+  "fingerprint": "975e66aea0c6972343e2a6d20f865cdddb07b918bd17aef2c16ea3bc6743f3df",
+  "n_samples": 569,
+  "n_features": 30,
+  "n_classes": 2,
+  "train_samples": 386,
+  "val_samples": 69,
+  "test_samples": 114,
+  "exact_duplicate_rows": 0,
+  "train_class_counts": [
+    242,
+    144
+  ],
+  "val_class_counts": [
+    43,
+    26
+  ],
+  "test_class_counts": [
+    72,
+    42
+  ],
+  "sklearn_version": "1.6.1"
+}

@@ -1,0 +1,8 @@
+{
+  "configurations_verified": 32,
+  "prediction_memory_records_checked": 292144,
+  "file_and_array_checks": 592,
+  "integer_matmul_subset_per_model": "up to 128 evenly spaced samples",
+  "memory_roundtrip": "PASS",
+  "rtl_simulation": "not run"
+}

@@ -1,0 +1,27 @@
+{
+  "correct": 1077,
+  "test_samples": 1107,
+  "accuracy_pct": 97.289972899729,
+  "macro_precision": 0.9729541231676919,
+  "macro_recall": 0.9733923102944841,
+  "macro_f1": 0.9731029870361704,
+  "weighted_f1": 0.9729159498738652,
+  "dataset": "gas",
+  "architecture": "64-32",
+  "n_features": 19,
+  "n_classes": 10,
+  "hidden_layers": [
+    64,
+    32
+  ],
+  "best_epoch": 33,
+  "binary_weights": 3584,
+  "total_trainable_parameters": 3786,
+  "source": "archived_v2_verified",
+  "fingerprint": "fea2192d798afec77b8e8d22d0cdd1d808dfe7a77198e562c5d564b347625f73",
+  "integer_agreement_pct": 100.0,
+  "baseline_reference": "/content/drive/MyDrive/GAS_BNN_Golden_Reference",
+  "batch_size": 64,
+  "max_epochs": 100,
+  "learning_rate": 0.001
+}

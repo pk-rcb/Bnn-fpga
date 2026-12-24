@@ -1,0 +1,70 @@
+{
+  "dataset": "digits",
+  "architecture": "64-32",
+  "sizes": [
+    64,
+    64,
+    32,
+    10
+  ],
+  "input_width": 16,
+  "input_fraction_bits": 8,
+  "output_fraction_bits": 24,
+  "output_logit_width": 31,
+  "label_width": 4,
+  "hidden_layers": [
+    {
+      "layer": 1,
+      "fan_in": 64,
+      "neurons": 64,
+      "acc_width": 23,
+      "threshold_width": 23,
+      "comparison": "signed >=",
+      "gamma_negative_folded": 0,
+      "gamma_zero_constant": 0
+    },
+    {
+      "layer": 2,
+      "fan_in": 64,
+      "neurons": 32,
+      "acc_width": 8,
+      "threshold_width": 8,
+      "comparison": "signed >=",
+      "gamma_negative_folded": 0,
+      "gamma_zero_constant": 0
+    }
+  ],
+  "test_samples": 360,
+  "legacy_baseline": false,
+  "encoding": "bit 1=+1, bit 0=-1; neuron/feature/class 0 in LSB; signed values two complement",
+  "argmax": "first index of maximum; ties choose lowest class index",
+  "results": {
+    "dataset": "digits",
+    "architecture": "64-32",
+    "test_samples": 360,
+    "pytorch_correct": 331,
+    "integer_correct": 332,
+    "pytorch_accuracy_pct": 91.94444444444444,
+    "integer_accuracy_pct": 92.22222222222223,
+    "accuracy_delta_pp": 0.2777777777777778,
+    "prediction_mismatches": 1,
+    "integer_agreement_pct": 99.72222222222223,
+    "float_reconstruction_mismatches": 0,
+    "float_validation_mismatches": 0,
+    "float_max_logit_abs_error": 9.387731552124023e-07,
+    "validation_samples": 216,
+    "validation_integer_mismatches": 0,
+    "input_bits": 16,
+    "input_frac_bits": 8,
+    "test_clipped_elements": 0,
+    "test_clipped_samples": 0,
+    "fc1_acc_width": 23,
+    "fc2_acc_width": 8,
+    "output_logit_width": 31,
+    "output_frac_bits": 24,
+    "negative_gamma_folded": 0,
+    "zero_gamma_constant": 0,
+    "binary_weights": 6464,
+    "source": "new_integer_conversion"
+  }
+}

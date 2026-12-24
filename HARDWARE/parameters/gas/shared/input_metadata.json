@@ -1,0 +1,33 @@
+{
+  "dataset": "gas",
+  "input_width": 16,
+  "input_fraction_bits": 11,
+  "input_scale": 2048,
+  "label_width": 4,
+  "input_features": 19,
+  "classes": 10,
+  "test_samples": 1107,
+  "validation_samples": 664,
+  "validation_min": -3.486917018890381,
+  "validation_max": 9.07667350769043,
+  "test_min": -3.5558979511260986,
+  "test_max": 9.447465896606445,
+  "validation_clipped_elements": 0,
+  "test_clipped_elements": 0,
+  "test_clipped_samples": 0,
+  "dataset_fingerprint": "fea2192d798afec77b8e8d22d0cdd1d808dfe7a77198e562c5d564b347625f73",
+  "scale_selection": "frozen GAS Q5.11",
+  "rounding": "nearest, ties-to-even; saturation to signed16",
+  "label_mapping": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

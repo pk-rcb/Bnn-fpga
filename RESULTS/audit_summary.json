@@ -1,0 +1,14 @@
+{
+  "configurations": 32,
+  "full_rtl_pass": 32,
+  "timing_closed_internal_100mhz": 32,
+  "fully_routed": 32,
+  "drc_zero_checks": 32,
+  "rtl_inferences": 292144,
+  "rtl_integer_mismatches": 0,
+  "pytorch_integer_prediction_mismatches": 5,
+  "pytorch_rtl_agreement_pct": 99.99828851525275,
+  "rtl_correct_total": 290610,
+  "pytorch_correct_total": 290608,
+  "sum_inference_latency_cycles": 70846575
+}

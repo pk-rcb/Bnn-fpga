@@ -1,0 +1,47 @@
+{
+  "correct": 108,
+  "test_samples": 114,
+  "accuracy_pct": 94.73684210526315,
+  "macro_precision": 0.9615384615384616,
+  "macro_recall": 0.9285714285714286,
+  "macro_f1": 0.9415384615384615,
+  "weighted_f1": 0.9463967611336033,
+  "dataset": "bcdata",
+  "architecture": "256-128",
+  "n_features": 30,
+  "n_classes": 2,
+  "hidden_layers": [
+    256,
+    128
+  ],
+  "best_epoch": 24,
+  "epochs_run": 39,
+  "best_val_loss": 0.009871795557547306,
+  "best_val_accuracy_pct": 100.0,
+  "test_loss": 0.372358522917095,
+  "batch_size": 64,
+  "max_epochs": 100,
+  "learning_rate": 0.001,
+  "total_trainable_parameters": 41474,
+  "binary_weights": 40704,
+  "source": "new_training",
+  "fingerprint": "975e66aea0c6972343e2a6d20f865cdddb07b918bd17aef2c16ea3bc6743f3df",
+  "run_fingerprint": "697a0d73ae7a583bc5261f3311a3707a119ae3fe4a9e1c6b74011e4eb2b9b71f",
+  "device": "cuda",
+  "torch_version": "2.14.1+cu130",
+  "training_seconds": 1.4303898099999515,
+  "bn_gamma_signs": [
+    {
+      "layer": 1,
+      "positive": 256,
+      "negative": 0,
+      "zero": 0
+    },
+    {
+      "layer": 2,
+      "positive": 128,
+      "negative": 0,
+      "zero": 0
+    }
+  ]
+}

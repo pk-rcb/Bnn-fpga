@@ -1,0 +1,45 @@
+{
+  "protocol": "binarized_network_training_v1",
+  "dataset": "titanic",
+  "source_sha256": "668930e902e895cc030a75e981539da0e411610d1a1960e867857ff57fdb117a",
+  "seed": 42,
+  "test_fraction": 0.2,
+  "validation_fraction_of_train_pool": 0.15,
+  "fit_scope": "actual_train_only",
+  "features": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "labels": [
+    0,
+    1
+  ],
+  "gas_reference_sha256": null,
+  "split_order_sha256": "6c42201beed5b1679bd41ef8440f0166804d3120cd6f3f50a2234a90f4e1acc8",
+  "fingerprint": "4bcfc7dc87170052dc0cd0cb7160b8e7a16f4d5521cc4bacafc529c6b4098368",
+  "n_samples": 891,
+  "n_features": 7,
+  "n_classes": 2,
+  "train_samples": 605,
+  "val_samples": 107,
+  "test_samples": 179,
+  "exact_duplicate_rows": 116,
+  "train_class_counts": [
+    373,
+    232
+  ],
+  "val_class_counts": [
+    66,
+    41
+  ],
+  "test_class_counts": [
+    110,
+    69
+  ],
+  "sklearn_version": "1.6.1"
+}

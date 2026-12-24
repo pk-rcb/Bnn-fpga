@@ -1,0 +1,13 @@
+{
+  "configurations": 32,
+  "new_conversions": 31,
+  "test_predictions": 292144,
+  "prediction_mismatches": 5,
+  "perfect_agreement_configurations": 27,
+  "float_reconstruction_mismatches": 0,
+  "total_negative_gamma_folded": 1,
+  "total_zero_gamma_constant": 0,
+  "baseline_coe_sha256": "9acd7ce78cfeed0f134d86a8ed4303b16562d1cec19238d2a70315f09ae1e823",
+  "baseline_golden_sha256": "866bf9bcda371d38a617d61cb056635115f5afc133c7175641047f49adc3b51a",
+  "overall_integer_agreement_pct": 99.99828851525275
+}

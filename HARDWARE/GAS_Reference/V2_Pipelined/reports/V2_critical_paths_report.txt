@@ -1,0 +1,1138 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date              : Sat Dec 19 11:12:03 2026
+| Host              : Pratik running 64-bit major release  (build 9200)
+| Command           : report_timing -max_paths 10 -file V2_critical_paths_report.txt
+| Design            : dataset_evaluation_top_pipelined
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Synthesized
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             2.850ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[11]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.995ns  (logic 2.117ns (30.264%)  route 4.878ns (69.736%))
+  Logic Levels:           26  (CARRY8=1 LUT3=1 LUT4=2 LUT5=12 LUT6=10)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[11]/Q
+                         net (fo=144, unplaced)       0.248     3.681    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[11]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     3.831 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_536/O
+                         net (fo=7, unplaced)         0.211     4.042    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_536_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.080 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_547/O
+                         net (fo=14, unplaced)        0.227     4.307    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_547_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.345 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_513/O
+                         net (fo=9, unplaced)         0.217     4.562    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_513_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.600 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_501/O
+                         net (fo=10, unplaced)        0.219     4.819    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_501_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.038     4.857 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_496/O
+                         net (fo=8, unplaced)         0.214     5.071    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_496_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.109 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_465/O
+                         net (fo=6, unplaced)         0.208     5.317    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_465_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.355 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_436/O
+                         net (fo=7, unplaced)         0.211     5.566    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_436_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.604 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_389/O
+                         net (fo=6, unplaced)         0.208     5.812    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_389_n_0
+                         LUT3 (Prop_LUT3_I2_O)        0.038     5.850 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_318/O
+                         net (fo=14, unplaced)        0.227     6.077    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_318_n_0
+                         LUT4 (Prop_LUT4_I2_O)        0.070     6.147 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_459/O
+                         net (fo=2, unplaced)         0.186     6.333    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_459_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     6.371 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_424/O
+                         net (fo=6, unplaced)         0.208     6.579    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_424_n_0
+                         LUT5 (Prop_LUT5_I1_O)        0.070     6.649 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_417/O
+                         net (fo=4, unplaced)         0.153     6.802    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_417_n_0
+                         LUT4 (Prop_LUT4_I0_O)        0.139     6.941 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_382/O
+                         net (fo=2, unplaced)         0.186     7.127    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_382_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.165 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_310/O
+                         net (fo=6, unplaced)         0.163     7.328    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_310_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     7.428 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_220/O
+                         net (fo=6, unplaced)         0.208     7.636    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_220_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     7.706 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_228/O
+                         net (fo=4, unplaced)         0.110     7.816    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_228_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.125     7.941 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_215/O
+                         net (fo=7, unplaced)         0.165     8.106    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_215_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     8.196 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_254/O
+                         net (fo=7, unplaced)         0.166     8.362    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_254_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     8.462 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_156/O
+                         net (fo=6, unplaced)         0.162     8.624    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_156_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     8.714 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_89/O
+                         net (fo=5, unplaced)         0.158     8.872    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_89_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.112     8.984 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_44/O
+                         net (fo=7, unplaced)         0.211     9.195    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_44_n_0
+                         LUT5 (Prop_LUT5_I3_O)        0.070     9.265 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_62/O
+                         net (fo=6, unplaced)         0.120     9.385    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_62_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.163     9.548 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_33/O
+                         net (fo=1, unplaced)         0.140     9.688    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_33_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.090     9.778 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_12/O
+                         net (fo=1, unplaced)         0.140     9.918    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_12_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090    10.008 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_2/O
+                         net (fo=1, unplaced)         0.187    10.195    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_2_n_0
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[3])
+                                                      0.130    10.325 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[1]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.350    u_bnn_top/u_datapath/w_fc2_activation_bits[1]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[1]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[1]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.350    
+  -------------------------------------------------------------------
+                         slack                                  2.850    
+
+Slack (MET) :             2.957ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[18]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.888ns  (logic 1.939ns (28.150%)  route 4.949ns (71.850%))
+  Logic Levels:           26  (CARRY8=1 LUT4=1 LUT5=12 LUT6=12)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[1]/Q
+                         net (fo=93, unplaced)        0.238     3.671    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[1]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     3.821 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_457/O
+                         net (fo=2, unplaced)         0.186     4.007    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_457_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.045 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_444/O
+                         net (fo=3, unplaced)         0.192     4.237    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_444_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.275 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_446/O
+                         net (fo=6, unplaced)         0.208     4.483    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_446_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.553 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_443/O
+                         net (fo=6, unplaced)         0.208     4.761    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_443_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.799 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_425/O
+                         net (fo=4, unplaced)         0.198     4.997    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_425_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.035 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_417/O
+                         net (fo=7, unplaced)         0.211     5.246    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_417_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.316 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_413/O
+                         net (fo=5, unplaced)         0.204     5.520    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_413_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.590 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_407/O
+                         net (fo=6, unplaced)         0.208     5.798    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_407_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.868 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_394/O
+                         net (fo=6, unplaced)         0.208     6.076    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_394_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.114 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_373/O
+                         net (fo=7, unplaced)         0.211     6.325    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_373_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.363 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_351/O
+                         net (fo=12, unplaced)        0.223     6.586    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_351_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.624 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_319/O
+                         net (fo=10, unplaced)        0.219     6.843    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_319_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.881 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_283/O
+                         net (fo=8, unplaced)         0.214     7.095    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_283_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.133 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_250/O
+                         net (fo=8, unplaced)         0.214     7.347    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_250_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.385 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_210/O
+                         net (fo=6, unplaced)         0.208     7.593    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_210_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.631 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_189/O
+                         net (fo=3, unplaced)         0.192     7.823    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_189_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     7.861 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_148/O
+                         net (fo=15, unplaced)        0.228     8.089    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_148_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     8.127 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_115/O
+                         net (fo=10, unplaced)        0.219     8.346    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_115_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     8.416 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_110/O
+                         net (fo=10, unplaced)        0.174     8.590    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_110_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     8.690 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_76/O
+                         net (fo=3, unplaced)         0.111     8.801    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_76_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.951 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_78/O
+                         net (fo=2, unplaced)         0.140     9.091    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_78_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     9.181 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_43/O
+                         net (fo=1, unplaced)         0.105     9.286    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_43_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.436 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_19/O
+                         net (fo=1, unplaced)         0.105     9.541    u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_19_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.691 r  u_bnn_top/u_datapath/r_fc2_activation_s2[18]_i_10/O
+                         net (fo=2, unplaced)         0.137     9.828    u_bnn_top/u_parameter_memory/r_fc2_activation_s2_reg[18]_6
+                         LUT4 (Prop_LUT4_I1_O)        0.097     9.925 r  u_bnn_top/u_parameter_memory/r_fc2_activation_s2[18]_i_2/O
+                         net (fo=1, unplaced)         0.163    10.088    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[18]_1[0]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[3])
+                                                      0.130    10.218 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[18]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.243    u_bnn_top/u_datapath/w_fc2_activation_bits[18]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[18]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[18]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[18]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.243    
+  -------------------------------------------------------------------
+                         slack                                  2.957    
+
+Slack (MET) :             2.963ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[27]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.882ns  (logic 1.917ns (27.855%)  route 4.965ns (72.145%))
+  Logic Levels:           26  (CARRY8=1 LUT4=1 LUT5=12 LUT6=12)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[0]/Q
+                         net (fo=101, unplaced)       0.240     3.673    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     3.823 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_449/O
+                         net (fo=4, unplaced)         0.198     4.021    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_449_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.059 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_445/O
+                         net (fo=3, unplaced)         0.192     4.251    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_445_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.289 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_446/O
+                         net (fo=6, unplaced)         0.208     4.497    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_446_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.567 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_443/O
+                         net (fo=6, unplaced)         0.208     4.775    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_443_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.813 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_427/O
+                         net (fo=4, unplaced)         0.198     5.011    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_427_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.049 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_423/O
+                         net (fo=7, unplaced)         0.211     5.260    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_423_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.330 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_413/O
+                         net (fo=6, unplaced)         0.208     5.538    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_413_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.576 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_404/O
+                         net (fo=7, unplaced)         0.211     5.787    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_404_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.857 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_392/O
+                         net (fo=6, unplaced)         0.208     6.065    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_392_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.103 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_373/O
+                         net (fo=6, unplaced)         0.208     6.311    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_373_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.349 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_350/O
+                         net (fo=12, unplaced)        0.223     6.572    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_350_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.610 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_317/O
+                         net (fo=10, unplaced)        0.219     6.829    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_317_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.867 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_281/O
+                         net (fo=8, unplaced)         0.214     7.081    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_281_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.119 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_242/O
+                         net (fo=8, unplaced)         0.214     7.333    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_242_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.371 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_208/O
+                         net (fo=6, unplaced)         0.208     7.579    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_208_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.617 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_186/O
+                         net (fo=3, unplaced)         0.192     7.809    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_186_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     7.847 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_144/O
+                         net (fo=14, unplaced)        0.227     8.074    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_144_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     8.112 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_114/O
+                         net (fo=10, unplaced)        0.219     8.331    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_114_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     8.401 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_108/O
+                         net (fo=9, unplaced)         0.172     8.573    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_108_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     8.673 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_67/O
+                         net (fo=2, unplaced)         0.141     8.814    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_67_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     8.914 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_29/O
+                         net (fo=3, unplaced)         0.111     9.025    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_29_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.175 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_43/O
+                         net (fo=1, unplaced)         0.105     9.280    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_43_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.430 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_19/O
+                         net (fo=1, unplaced)         0.105     9.535    u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_19_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.685 r  u_bnn_top/u_datapath/r_fc2_activation_s2[27]_i_10/O
+                         net (fo=2, unplaced)         0.137     9.822    u_bnn_top/u_parameter_memory/r_fc2_activation_s2_reg[27]_1
+                         LUT4 (Prop_LUT4_I1_O)        0.097     9.919 r  u_bnn_top/u_parameter_memory/r_fc2_activation_s2[27]_i_2/O
+                         net (fo=1, unplaced)         0.163    10.082    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[27]_4[0]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[3])
+                                                      0.130    10.212 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[27]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.237    u_bnn_top/u_datapath/w_fc2_activation_bits[27]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[27]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[27]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.237    
+  -------------------------------------------------------------------
+                         slack                                  2.963    
+
+Slack (MET) :             2.984ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[30]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.861ns  (logic 1.936ns (28.217%)  route 4.925ns (71.783%))
+  Logic Levels:           26  (CARRY8=1 LUT2=1 LUT5=9 LUT6=15)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/Q
+                         net (fo=72, unplaced)        0.166     3.599    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.100     3.699 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_460/O
+                         net (fo=3, unplaced)         0.192     3.891    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_460_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     3.929 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_450/O
+                         net (fo=4, unplaced)         0.198     4.127    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_450_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.197 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_446/O
+                         net (fo=5, unplaced)         0.204     4.401    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_446_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.471 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_453/O
+                         net (fo=6, unplaced)         0.208     4.679    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_453_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.749 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_436/O
+                         net (fo=5, unplaced)         0.204     4.953    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_436_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.991 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_425/O
+                         net (fo=5, unplaced)         0.204     5.195    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_425_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.265 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_418/O
+                         net (fo=5, unplaced)         0.204     5.469    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_418_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.539 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_413/O
+                         net (fo=6, unplaced)         0.208     5.747    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_413_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.817 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_398/O
+                         net (fo=6, unplaced)         0.208     6.025    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_398_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.063 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_372/O
+                         net (fo=8, unplaced)         0.214     6.277    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_372_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.315 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_345/O
+                         net (fo=8, unplaced)         0.214     6.529    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_345_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.567 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_313/O
+                         net (fo=10, unplaced)        0.219     6.786    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_313_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.824 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_269/O
+                         net (fo=8, unplaced)         0.214     7.038    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_269_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.076 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_229/O
+                         net (fo=7, unplaced)         0.211     7.287    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_229_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.325 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_207/O
+                         net (fo=20, unplaced)        0.235     7.560    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_207_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.598 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_162/O
+                         net (fo=6, unplaced)         0.208     7.806    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_162_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.070     7.876 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_146/O
+                         net (fo=10, unplaced)        0.219     8.095    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_146_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.038     8.133 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_94/O
+                         net (fo=8, unplaced)         0.214     8.347    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_94_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     8.385 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_90/O
+                         net (fo=6, unplaced)         0.127     8.512    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_90_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.662 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_68/O
+                         net (fo=2, unplaced)         0.105     8.767    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_68_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.917 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_55/O
+                         net (fo=2, unplaced)         0.105     9.022    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_55_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.172 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_52/O
+                         net (fo=1, unplaced)         0.140     9.312    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_52_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.090     9.402 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_26/O
+                         net (fo=2, unplaced)         0.140     9.542    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_26_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.090     9.632 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_11/O
+                         net (fo=4, unplaced)         0.152     9.784    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_11_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.090     9.874 r  u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_2/O
+                         net (fo=1, unplaced)         0.187    10.061    u_bnn_top/u_datapath/r_fc2_activation_s2[30]_i_2_n_0
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[3])
+                                                      0.130    10.191 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[30]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.216    u_bnn_top/u_datapath/w_fc2_activation_bits[30]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[30]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[30]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.216    
+  -------------------------------------------------------------------
+                         slack                                  2.984    
+
+Slack (MET) :             2.991ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.854ns  (logic 2.002ns (29.209%)  route 4.852ns (70.791%))
+  Logic Levels:           26  (CARRY8=1 LUT2=1 LUT4=1 LUT5=9 LUT6=14)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/Q
+                         net (fo=72, unplaced)        0.166     3.599    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.100     3.699 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_488/O
+                         net (fo=3, unplaced)         0.192     3.891    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_488_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     3.929 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_492/O
+                         net (fo=3, unplaced)         0.192     4.121    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_492_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.191 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_481/O
+                         net (fo=5, unplaced)         0.204     4.395    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_481_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.465 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_484/O
+                         net (fo=5, unplaced)         0.204     4.669    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_484_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.739 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_474/O
+                         net (fo=5, unplaced)         0.204     4.943    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_474_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.038     4.981 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_466/O
+                         net (fo=4, unplaced)         0.198     5.179    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_466_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.249 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_447/O
+                         net (fo=5, unplaced)         0.204     5.453    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_447_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.491 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_439/O
+                         net (fo=9, unplaced)         0.217     5.708    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_439_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.778 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_419/O
+                         net (fo=6, unplaced)         0.208     5.986    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_419_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.024 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_395/O
+                         net (fo=9, unplaced)         0.217     6.241    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_395_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     6.279 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_363/O
+                         net (fo=13, unplaced)        0.225     6.504    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_363_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     6.542 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_328/O
+                         net (fo=8, unplaced)         0.214     6.756    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_328_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     6.794 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_290/O
+                         net (fo=8, unplaced)         0.214     7.008    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_290_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.046 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_247/O
+                         net (fo=8, unplaced)         0.214     7.260    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_247_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.298 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_199/O
+                         net (fo=8, unplaced)         0.214     7.512    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_199_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.550 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_154/O
+                         net (fo=8, unplaced)         0.214     7.764    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_154_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.802 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_132/O
+                         net (fo=4, unplaced)         0.198     8.000    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_132_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     8.070 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_111/O
+                         net (fo=9, unplaced)         0.172     8.242    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_111_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     8.342 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_59/O
+                         net (fo=7, unplaced)         0.130     8.472    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_59_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.622 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_49/O
+                         net (fo=6, unplaced)         0.127     8.749    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_49_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.899 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_71/O
+                         net (fo=2, unplaced)         0.105     9.004    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_71_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.154 r  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_64/O
+                         net (fo=2, unplaced)         0.140     9.294    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_64_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     9.384 f  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_24/O
+                         net (fo=1, unplaced)         0.105     9.489    u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_24_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.639 f  u_bnn_top/u_datapath/r_fc2_activation_s2[5]_i_11/O
+                         net (fo=2, unplaced)         0.186     9.825    u_bnn_top/u_parameter_memory/r_fc2_activation_s2_reg[5]_8
+                         LUT4 (Prop_LUT4_I2_O)        0.066     9.891 r  u_bnn_top/u_parameter_memory/r_fc2_activation_s2[5]_i_2/O
+                         net (fo=1, unplaced)         0.163    10.054    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[5]_1[0]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[3])
+                                                      0.130    10.184 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[5]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.209    u_bnn_top/u_datapath/w_fc2_activation_bits[5]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[5]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[5]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.209    
+  -------------------------------------------------------------------
+                         slack                                  2.991    
+
+Slack (MET) :             3.005ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.840ns  (logic 2.167ns (31.681%)  route 4.673ns (68.319%))
+  Logic Levels:           26  (CARRY8=1 LUT2=1 LUT4=1 LUT5=8 LUT6=15)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/Q
+                         net (fo=72, unplaced)        0.166     3.599    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.100     3.699 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_450/O
+                         net (fo=3, unplaced)         0.192     3.891    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_450_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     3.929 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_440/O
+                         net (fo=4, unplaced)         0.198     4.127    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_440_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.197 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_436/O
+                         net (fo=5, unplaced)         0.204     4.401    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_436_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.471 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_443/O
+                         net (fo=6, unplaced)         0.208     4.679    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_443_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.749 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_427/O
+                         net (fo=5, unplaced)         0.204     4.953    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_427_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.991 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_416/O
+                         net (fo=5, unplaced)         0.204     5.195    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_416_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.265 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_406/O
+                         net (fo=4, unplaced)         0.198     5.463    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_406_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.038     5.501 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_394/O
+                         net (fo=4, unplaced)         0.198     5.699    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_394_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.070     5.769 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_391/O
+                         net (fo=8, unplaced)         0.214     5.983    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_391_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.038     6.021 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_365/O
+                         net (fo=6, unplaced)         0.208     6.229    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_365_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.038     6.267 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_338/O
+                         net (fo=11, unplaced)        0.221     6.488    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_338_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.526 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_309/O
+                         net (fo=10, unplaced)        0.219     6.745    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_309_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     6.783 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_290/O
+                         net (fo=14, unplaced)        0.227     7.010    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_290_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.048 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_260/O
+                         net (fo=12, unplaced)        0.223     7.271    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_260_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.309 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_243/O
+                         net (fo=9, unplaced)         0.172     7.481    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_243_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     7.581 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_201/O
+                         net (fo=5, unplaced)         0.123     7.704    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_201_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     7.854 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_223/O
+                         net (fo=3, unplaced)         0.111     7.965    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_223_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.115 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_191/O
+                         net (fo=2, unplaced)         0.141     8.256    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_191_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     8.356 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_158/O
+                         net (fo=4, unplaced)         0.152     8.508    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_158_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     8.598 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_122/O
+                         net (fo=7, unplaced)         0.165     8.763    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_122_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.090     8.853 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_88/O
+                         net (fo=7, unplaced)         0.165     9.018    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_88_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     9.108 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_42/O
+                         net (fo=7, unplaced)         0.130     9.238    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_42_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.388 r  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_21/O
+                         net (fo=1, unplaced)         0.105     9.493    u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_21_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.643 f  u_bnn_top/u_datapath/r_fc2_activation_s2[9]_i_10/O
+                         net (fo=2, unplaced)         0.137     9.780    u_bnn_top/u_parameter_memory/r_fc2_activation_s2_reg[9]_7
+                         LUT4 (Prop_LUT4_I1_O)        0.097     9.877 r  u_bnn_top/u_parameter_memory/r_fc2_activation_s2[9]_i_2/O
+                         net (fo=1, unplaced)         0.163    10.040    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[9]_0[0]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[3])
+                                                      0.130    10.170 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[9]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.195    u_bnn_top/u_datapath/w_fc2_activation_bits[9]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[9]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[9]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.195    
+  -------------------------------------------------------------------
+                         slack                                  3.005    
+
+Slack (MET) :             3.029ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.816ns  (logic 1.938ns (28.433%)  route 4.878ns (71.567%))
+  Logic Levels:           26  (CARRY8=1 LUT2=1 LUT4=1 LUT5=10 LUT6=13)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/Q
+                         net (fo=72, unplaced)        0.166     3.599    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.053     3.652 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_463/O
+                         net (fo=3, unplaced)         0.192     3.844    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_463_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     3.882 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_453/O
+                         net (fo=4, unplaced)         0.198     4.080    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_453_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.070     4.150 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_449/O
+                         net (fo=5, unplaced)         0.204     4.354    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_449_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.424 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_456/O
+                         net (fo=6, unplaced)         0.208     4.632    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_456_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.702 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_439/O
+                         net (fo=5, unplaced)         0.204     4.906    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_439_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.976 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_430/O
+                         net (fo=5, unplaced)         0.204     5.180    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_430_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.250 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_421/O
+                         net (fo=5, unplaced)         0.204     5.454    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_421_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.524 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_416/O
+                         net (fo=6, unplaced)         0.208     5.732    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_416_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.802 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_402/O
+                         net (fo=6, unplaced)         0.208     6.010    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_402_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.048 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_377/O
+                         net (fo=8, unplaced)         0.214     6.262    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_377_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.300 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_351/O
+                         net (fo=8, unplaced)         0.214     6.514    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_351_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.552 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_319/O
+                         net (fo=10, unplaced)        0.219     6.771    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_319_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.809 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_283/O
+                         net (fo=8, unplaced)         0.214     7.023    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_283_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.061 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_250/O
+                         net (fo=8, unplaced)         0.214     7.275    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_250_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.313 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_210/O
+                         net (fo=6, unplaced)         0.208     7.521    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_210_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.559 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_189/O
+                         net (fo=3, unplaced)         0.192     7.751    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_189_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     7.789 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_148/O
+                         net (fo=15, unplaced)        0.228     8.017    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_148_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     8.055 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_115/O
+                         net (fo=10, unplaced)        0.219     8.274    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_115_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     8.344 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_110/O
+                         net (fo=10, unplaced)        0.174     8.518    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_110_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     8.618 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_76/O
+                         net (fo=3, unplaced)         0.111     8.729    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_76_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.879 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_78/O
+                         net (fo=2, unplaced)         0.140     9.019    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_78_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     9.109 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_43/O
+                         net (fo=1, unplaced)         0.105     9.214    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_43_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.364 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_19/O
+                         net (fo=1, unplaced)         0.105     9.469    u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_19_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.619 r  u_bnn_top/u_datapath/r_fc2_activation_s2[12]_i_10/O
+                         net (fo=2, unplaced)         0.137     9.756    u_bnn_top/u_parameter_memory/r_fc2_activation_s2_reg[12]_8
+                         LUT4 (Prop_LUT4_I1_O)        0.097     9.853 r  u_bnn_top/u_parameter_memory/r_fc2_activation_s2[12]_i_2/O
+                         net (fo=1, unplaced)         0.163    10.016    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[12]_4[0]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[3])
+                                                      0.130    10.146 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.171    u_bnn_top/u_datapath/w_fc2_activation_bits[12]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[12]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[12]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.171    
+  -------------------------------------------------------------------
+                         slack                                  3.029    
+
+Slack (MET) :             3.034ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[10]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.811ns  (logic 1.938ns (28.454%)  route 4.873ns (71.546%))
+  Logic Levels:           26  (CARRY8=1 LUT2=1 LUT4=1 LUT5=10 LUT6=13)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/Q
+                         net (fo=72, unplaced)        0.166     3.599    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.053     3.652 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_461/O
+                         net (fo=3, unplaced)         0.192     3.844    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_461_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     3.882 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_451/O
+                         net (fo=4, unplaced)         0.198     4.080    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_451_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.150 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_447/O
+                         net (fo=5, unplaced)         0.204     4.354    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_447_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.424 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_454/O
+                         net (fo=6, unplaced)         0.208     4.632    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_454_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.702 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_437/O
+                         net (fo=5, unplaced)         0.204     4.906    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_437_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.976 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_428/O
+                         net (fo=5, unplaced)         0.204     5.180    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_428_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.250 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_419/O
+                         net (fo=5, unplaced)         0.204     5.454    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_419_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.524 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_414/O
+                         net (fo=6, unplaced)         0.208     5.732    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_414_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.802 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_400/O
+                         net (fo=6, unplaced)         0.208     6.010    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_400_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.048 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_375/O
+                         net (fo=8, unplaced)         0.214     6.262    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_375_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.300 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_349/O
+                         net (fo=8, unplaced)         0.214     6.514    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_349_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.552 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_319/O
+                         net (fo=8, unplaced)         0.214     6.766    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_319_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.804 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_284/O
+                         net (fo=8, unplaced)         0.214     7.018    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_284_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.056 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_249/O
+                         net (fo=8, unplaced)         0.214     7.270    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_249_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.308 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_209/O
+                         net (fo=6, unplaced)         0.208     7.516    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_209_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.554 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_189/O
+                         net (fo=3, unplaced)         0.192     7.746    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_189_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     7.784 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_148/O
+                         net (fo=15, unplaced)        0.228     8.012    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_148_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     8.050 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_116/O
+                         net (fo=10, unplaced)        0.219     8.269    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_116_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.070     8.339 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_110/O
+                         net (fo=10, unplaced)        0.174     8.513    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_110_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     8.613 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_76/O
+                         net (fo=3, unplaced)         0.111     8.724    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_76_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.874 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_78/O
+                         net (fo=2, unplaced)         0.140     9.014    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_78_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     9.104 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_43/O
+                         net (fo=1, unplaced)         0.105     9.209    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_43_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.359 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_19/O
+                         net (fo=1, unplaced)         0.105     9.464    u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_19_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.614 r  u_bnn_top/u_datapath/r_fc2_activation_s2[10]_i_10/O
+                         net (fo=2, unplaced)         0.137     9.751    u_bnn_top/u_parameter_memory/r_fc2_activation_s2_reg[10]_3
+                         LUT4 (Prop_LUT4_I1_O)        0.097     9.848 r  u_bnn_top/u_parameter_memory/r_fc2_activation_s2[10]_i_2/O
+                         net (fo=1, unplaced)         0.163    10.011    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[10]_2[0]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[3])
+                                                      0.130    10.141 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[10]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.166    u_bnn_top/u_datapath/w_fc2_activation_bits[10]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[10]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[10]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.166    
+  -------------------------------------------------------------------
+                         slack                                  3.034    
+
+Slack (MET) :             3.034ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.811ns  (logic 1.938ns (28.454%)  route 4.873ns (71.546%))
+  Logic Levels:           26  (CARRY8=1 LUT2=1 LUT4=1 LUT5=10 LUT6=13)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[3]/Q
+                         net (fo=72, unplaced)        0.166     3.599    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.053     3.652 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_461/O
+                         net (fo=3, unplaced)         0.192     3.844    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_461_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     3.882 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_451/O
+                         net (fo=4, unplaced)         0.198     4.080    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_451_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.150 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_447/O
+                         net (fo=5, unplaced)         0.204     4.354    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_447_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.424 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_454/O
+                         net (fo=6, unplaced)         0.208     4.632    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_454_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.702 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_437/O
+                         net (fo=5, unplaced)         0.204     4.906    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_437_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     4.976 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_428/O
+                         net (fo=5, unplaced)         0.204     5.180    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_428_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.250 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_419/O
+                         net (fo=5, unplaced)         0.204     5.454    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_419_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.524 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_414/O
+                         net (fo=6, unplaced)         0.208     5.732    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_414_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     5.802 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_400/O
+                         net (fo=6, unplaced)         0.208     6.010    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_400_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.048 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_375/O
+                         net (fo=8, unplaced)         0.214     6.262    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_375_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.300 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_349/O
+                         net (fo=8, unplaced)         0.214     6.514    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_349_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.552 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_319/O
+                         net (fo=8, unplaced)         0.214     6.766    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_319_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.804 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_284/O
+                         net (fo=8, unplaced)         0.214     7.018    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_284_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.056 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_249/O
+                         net (fo=8, unplaced)         0.214     7.270    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_249_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.308 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_209/O
+                         net (fo=6, unplaced)         0.208     7.516    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_209_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.554 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_189/O
+                         net (fo=3, unplaced)         0.192     7.746    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_189_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     7.784 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_148/O
+                         net (fo=15, unplaced)        0.228     8.012    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_148_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     8.050 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_116/O
+                         net (fo=10, unplaced)        0.219     8.269    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_116_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.070     8.339 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_110/O
+                         net (fo=10, unplaced)        0.174     8.513    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_110_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     8.613 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_76/O
+                         net (fo=3, unplaced)         0.111     8.724    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_76_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.874 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_78/O
+                         net (fo=2, unplaced)         0.140     9.014    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_78_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     9.104 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_43/O
+                         net (fo=1, unplaced)         0.105     9.209    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_43_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.359 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_19/O
+                         net (fo=1, unplaced)         0.105     9.464    u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_19_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.614 r  u_bnn_top/u_datapath/r_fc2_activation_s2[11]_i_10/O
+                         net (fo=2, unplaced)         0.137     9.751    u_bnn_top/u_parameter_memory/r_fc2_activation_s2_reg[11]_1
+                         LUT4 (Prop_LUT4_I1_O)        0.097     9.848 r  u_bnn_top/u_parameter_memory/r_fc2_activation_s2[11]_i_2/O
+                         net (fo=1, unplaced)         0.163    10.011    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[11]_0[0]
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[3])
+                                                      0.130    10.141 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[11]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.166    u_bnn_top/u_datapath/w_fc2_activation_bits[11]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[11]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[11]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.166    
+  -------------------------------------------------------------------
+                         slack                                  3.034    
+
+Slack (MET) :             3.040ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[20]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.805ns  (logic 1.893ns (27.818%)  route 4.912ns (72.182%))
+  Logic Levels:           26  (CARRY8=1 LUT3=1 LUT5=11 LUT6=13)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[0]/Q
+                         net (fo=101, unplaced)       0.240     3.673    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[0]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     3.823 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_431/O
+                         net (fo=3, unplaced)         0.192     4.015    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_431_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.038     4.053 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_426/O
+                         net (fo=2, unplaced)         0.186     4.239    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_426_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.277 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_418/O
+                         net (fo=5, unplaced)         0.204     4.481    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_418_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.519 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_414/O
+                         net (fo=4, unplaced)         0.198     4.717    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_414_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.755 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_406/O
+                         net (fo=1, unplaced)         0.186     4.941    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_406_n_0
+                         LUT3 (Prop_LUT3_I0_O)        0.038     4.979 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_398/O
+                         net (fo=7, unplaced)         0.211     5.190    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_398_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.038     5.228 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_390/O
+                         net (fo=6, unplaced)         0.208     5.436    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_390_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.038     5.474 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_382/O
+                         net (fo=7, unplaced)         0.211     5.685    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_382_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.723 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_367/O
+                         net (fo=6, unplaced)         0.208     5.931    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_367_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.969 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_341/O
+                         net (fo=12, unplaced)        0.223     6.192    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_341_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     6.230 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_309/O
+                         net (fo=7, unplaced)         0.211     6.441    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_309_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     6.479 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_282/O
+                         net (fo=4, unplaced)         0.198     6.677    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_282_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     6.715 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_247/O
+                         net (fo=11, unplaced)        0.221     6.936    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_247_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     6.974 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_206/O
+                         net (fo=8, unplaced)         0.214     7.188    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_206_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.038     7.226 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_170/O
+                         net (fo=3, unplaced)         0.192     7.418    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_170_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.456 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_135/O
+                         net (fo=9, unplaced)         0.217     7.673    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_135_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.070     7.743 f  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_175/O
+                         net (fo=1, unplaced)         0.140     7.883    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_175_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.112     7.995 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_138/O
+                         net (fo=6, unplaced)         0.163     8.158    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_138_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.100     8.258 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_101/O
+                         net (fo=10, unplaced)        0.173     8.431    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_101_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     8.521 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_69/O
+                         net (fo=4, unplaced)         0.117     8.638    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_69_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     8.788 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_78/O
+                         net (fo=2, unplaced)         0.105     8.893    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_78_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.150     9.043 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_48/O
+                         net (fo=1, unplaced)         0.140     9.183    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_48_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.090     9.273 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_20/O
+                         net (fo=3, unplaced)         0.147     9.420    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_20_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.100     9.520 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_14/O
+                         net (fo=2, unplaced)         0.137     9.657    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_14_n_0
+                         LUT5 (Prop_LUT5_I1_O)        0.099     9.756 r  u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_3/O
+                         net (fo=1, unplaced)         0.245    10.001    u_bnn_top/u_datapath/r_fc2_activation_s2[20]_i_3_n_0
+                         CARRY8 (Prop_CARRY8_DI[2]_CO[3])
+                                                      0.134    10.135 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.160    u_bnn_top/u_datapath/w_fc2_activation_bits[20]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[20]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[20]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.160    
+  -------------------------------------------------------------------
+                         slack                                  3.040    
+
+
+
+

@@ -1,0 +1,12 @@
+memory_initialization_radix=16;
+memory_initialization_vector=
+1FFF9C242,
+1FFFA682C,
+1FFFC64CA,
+1FFFF0B82,
+1FFFE91D0,
+00001603C,
+1FFF8958F,
+1FFFDDD60,
+00013EFEC,
+000074B83;

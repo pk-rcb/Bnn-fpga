@@ -1,0 +1,59 @@
+{
+  "dataset": "gas",
+  "architecture": "128",
+  "sizes": [
+    19,
+    128,
+    10
+  ],
+  "input_width": 16,
+  "input_fraction_bits": 11,
+  "output_fraction_bits": 24,
+  "output_logit_width": 33,
+  "label_width": 4,
+  "hidden_layers": [
+    {
+      "layer": 1,
+      "fan_in": 19,
+      "neurons": 128,
+      "acc_width": 21,
+      "threshold_width": 21,
+      "comparison": "signed >=",
+      "gamma_negative_folded": 0,
+      "gamma_zero_constant": 0
+    }
+  ],
+  "test_samples": 1107,
+  "legacy_baseline": false,
+  "encoding": "bit 1=+1, bit 0=-1; neuron/feature/class 0 in LSB; signed values two complement",
+  "argmax": "first index of maximum; ties choose lowest class index",
+  "results": {
+    "dataset": "gas",
+    "architecture": "128",
+    "test_samples": 1107,
+    "pytorch_correct": 1086,
+    "integer_correct": 1086,
+    "pytorch_accuracy_pct": 98.1029810298103,
+    "integer_accuracy_pct": 98.1029810298103,
+    "accuracy_delta_pp": 0.0,
+    "prediction_mismatches": 0,
+    "integer_agreement_pct": 100.0,
+    "float_reconstruction_mismatches": 0,
+    "float_validation_mismatches": 0,
+    "float_max_logit_abs_error": 2.5387853384017944e-06,
+    "validation_samples": 664,
+    "validation_integer_mismatches": 0,
+    "input_bits": 16,
+    "input_frac_bits": 11,
+    "test_clipped_elements": 0,
+    "test_clipped_samples": 0,
+    "fc1_acc_width": 21,
+    "fc2_acc_width": null,
+    "output_logit_width": 33,
+    "output_frac_bits": 24,
+    "negative_gamma_folded": 0,
+    "zero_gamma_constant": 0,
+    "binary_weights": 3712,
+    "source": "new_integer_conversion"
+  }
+}

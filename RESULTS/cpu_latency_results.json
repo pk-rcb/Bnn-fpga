@@ -1,0 +1,11 @@
+{
+  "cpu": "AMD EPYC 7B12",
+  "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch_version": "2.14.1+cpu",
+  "threads": 1,
+  "batch_size": 1,
+  "warmup_calls": 200,
+  "calls_per_repeat": 1024,
+  "repeats": 7,
+  "method": "pre-binarized float32 weights; PyTorch linear, BN, sign, argmax; inference_mode; preprocessed inputs; no load/preprocessing"
+}

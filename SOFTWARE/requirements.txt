@@ -1,0 +1,9 @@
+# Python >=3.10. RTL case generation uses the standard library only.
+numpy>=1.24
+pandas>=1.5
+scikit-learn==1.6.1
+matplotlib>=3.7
+torch>=2.0
+jupyter>=1.0
+# Use a compatible PyTorch build for your CPU/GPU; original run versions
+# are recorded in training metrics and results/cpu_latency_results.json.

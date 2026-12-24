@@ -1,0 +1,6 @@
+dataset,architecture,sample_index,actual,pytorch,integer
+digits,64-32,24,2,8,2
+digits,128,156,7,4,7
+statlog_heart,256,19,1,1,0
+ucihar,64-32,647,0,2,1
+ucihar,256-128,262,3,4,3

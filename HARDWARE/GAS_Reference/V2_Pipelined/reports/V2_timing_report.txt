@@ -1,0 +1,395 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date              : Sat Dec 19 11:11:54 2026
+| Host              : Pratik running 64-bit major release  (build 9200)
+| Command           : report_timing_summary -file V2_timing_report.txt
+| Design            : dataset_evaluation_top_pipelined
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Synthesized
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (2)
+6. checking no_output_delay (56)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (2)
+------------------------------
+ There are 2 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (56)
+--------------------------------
+ There are 56 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      2.850        0.000                      0                11211       -0.069     -100.882                   3624                11211        4.458        0.000                       0                  6780  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock    Waveform(ns)       Period(ns)      Frequency(MHz)
+-----    ------------       ----------      --------------
+bnn_clk  {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+bnn_clk             2.850        0.000                      0                11211       -0.069     -100.882                   3624                11211        4.458        0.000                       0                  6780  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  bnn_clk
+  To Clock:  bnn_clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        2.850ns,  Total Violation        0.000ns
+Hold  :         3624  Failing Endpoints,  Worst Slack       -0.069ns,  Total Violation     -100.882ns
+PW    :            0  Failing Endpoints,  Worst Slack        4.458ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             2.850ns  (required time - arrival time)
+  Source:                 u_bnn_top/u_datapath/r_fc1_activation_s1_reg[11]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc2_activation_s2_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (bnn_clk rise@10.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        6.995ns  (logic 2.117ns (30.264%)  route 4.878ns (69.736%))
+  Logic Levels:           26  (CARRY8=1 LUT3=1 LUT4=2 LUT5=12 LUT6=10)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.927ns = ( 12.927 - 10.000 ) 
+    Source Clock Delay      (SCD):    3.355ns
+    Clock Pessimism Removal (CPR):    0.283ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.161     0.743    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.028     0.771 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.584     3.355    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.078     3.433 r  u_bnn_top/u_datapath/r_fc1_activation_s1_reg[11]/Q
+                         net (fo=144, unplaced)       0.248     3.681    u_bnn_top/u_datapath/r_fc1_activation_s1_reg[63]_0[11]
+                         LUT6 (Prop_LUT6_I0_O)        0.150     3.831 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_536/O
+                         net (fo=7, unplaced)         0.211     4.042    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_536_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.080 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_547/O
+                         net (fo=14, unplaced)        0.227     4.307    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_547_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.345 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_513/O
+                         net (fo=9, unplaced)         0.217     4.562    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_513_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     4.600 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_501/O
+                         net (fo=10, unplaced)        0.219     4.819    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_501_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.038     4.857 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_496/O
+                         net (fo=8, unplaced)         0.214     5.071    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_496_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.109 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_465/O
+                         net (fo=6, unplaced)         0.208     5.317    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_465_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.355 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_436/O
+                         net (fo=7, unplaced)         0.211     5.566    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_436_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.038     5.604 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_389/O
+                         net (fo=6, unplaced)         0.208     5.812    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_389_n_0
+                         LUT3 (Prop_LUT3_I2_O)        0.038     5.850 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_318/O
+                         net (fo=14, unplaced)        0.227     6.077    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_318_n_0
+                         LUT4 (Prop_LUT4_I2_O)        0.070     6.147 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_459/O
+                         net (fo=2, unplaced)         0.186     6.333    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_459_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.038     6.371 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_424/O
+                         net (fo=6, unplaced)         0.208     6.579    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_424_n_0
+                         LUT5 (Prop_LUT5_I1_O)        0.070     6.649 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_417/O
+                         net (fo=4, unplaced)         0.153     6.802    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_417_n_0
+                         LUT4 (Prop_LUT4_I0_O)        0.139     6.941 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_382/O
+                         net (fo=2, unplaced)         0.186     7.127    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_382_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.038     7.165 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_310/O
+                         net (fo=6, unplaced)         0.163     7.328    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_310_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     7.428 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_220/O
+                         net (fo=6, unplaced)         0.208     7.636    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_220_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.070     7.706 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_228/O
+                         net (fo=4, unplaced)         0.110     7.816    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_228_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.125     7.941 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_215/O
+                         net (fo=7, unplaced)         0.165     8.106    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_215_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     8.196 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_254/O
+                         net (fo=7, unplaced)         0.166     8.362    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_254_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     8.462 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_156/O
+                         net (fo=6, unplaced)         0.162     8.624    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_156_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090     8.714 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_89/O
+                         net (fo=5, unplaced)         0.158     8.872    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_89_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.112     8.984 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_44/O
+                         net (fo=7, unplaced)         0.211     9.195    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_44_n_0
+                         LUT5 (Prop_LUT5_I3_O)        0.070     9.265 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_62/O
+                         net (fo=6, unplaced)         0.120     9.385    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_62_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.163     9.548 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_33/O
+                         net (fo=1, unplaced)         0.140     9.688    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_33_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.090     9.778 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_12/O
+                         net (fo=1, unplaced)         0.140     9.918    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_12_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.090    10.008 r  u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_2/O
+                         net (fo=1, unplaced)         0.187    10.195    u_bnn_top/u_datapath/r_fc2_activation_s2[1]_i_2_n_0
+                         CARRY8 (Prop_CARRY8_DI[3]_CO[3])
+                                                      0.130    10.325 r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[1]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.025    10.350    u_bnn_top/u_datapath/w_fc2_activation_bits[1]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  i_clk (IN)
+                         net (fo=0)                   0.000    10.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331    10.331 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000    10.331    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000    10.331 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.133    10.464    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.024    10.488 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      2.439    12.927    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc2_activation_s2_reg[1]/C
+                         clock pessimism              0.283    13.210    
+                         clock uncertainty           -0.035    13.175    
+                         FDRE (Setup_FDRE_C_D)        0.025    13.200    u_bnn_top/u_datapath/r_fc2_activation_s2_reg[1]
+  -------------------------------------------------------------------
+                         required time                         13.200    
+                         arrival time                         -10.350    
+  -------------------------------------------------------------------
+                         slack                                  2.850    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.069ns  (arrival time - required time)
+  Source:                 u_bnn_top/u_parameter_memory/o_fc3_bias_reg[121]/C
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_bnn_top/u_datapath/r_fc3_logits_s3_reg[122]/D
+                            (rising edge-triggered cell FDRE clocked by bnn_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             bnn_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (bnn_clk rise@0.000ns - bnn_clk rise@0.000ns)
+  Data Path Delay:        0.122ns  (logic 0.069ns (56.557%)  route 0.053ns (43.443%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.145ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.763ns
+    Source Clock Delay      (SCD):    1.413ns
+    Clock Pessimism Removal (CPR):    0.205ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.216     0.216 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.216    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.216 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.066     0.282    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.017     0.299 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      1.114     1.413    u_bnn_top/u_parameter_memory/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_parameter_memory/o_fc3_bias_reg[121]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.038     1.451 r  u_bnn_top/u_parameter_memory/o_fc3_bias_reg[121]/Q
+                         net (fo=2, unplaced)         0.046     1.497    u_bnn_top/u_datapath/u_fc3/Q[18]
+                         CARRY8 (Prop_CARRY8_DI[0]_O[1])
+                                                      0.031     1.528 r  u_bnn_top/u_datapath/u_fc3/r_fc3_logits_s3_reg[127]_i_1/O[1]
+                         net (fo=1, unplaced)         0.007     1.535    u_bnn_top/u_datapath/w_fc3_logits_flat[122]
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc3_logits_s3_reg[122]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock bnn_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  i_clk (IN)
+                         net (fo=0)                   0.000     0.000    i_clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.402     0.402 r  i_clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.402    i_clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.402 r  i_clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, unplaced)         0.083     0.485    i_clk_IBUF
+                         BUFGCE (Prop_BUFGCE_I_O)     0.019     0.504 r  i_clk_IBUF_BUFG_inst/O
+                         net (fo=6779, unplaced)      1.259     1.763    u_bnn_top/u_datapath/i_clk_IBUF_BUFG
+                         FDRE                                         r  u_bnn_top/u_datapath/r_fc3_logits_s3_reg[122]/C
+                         clock pessimism             -0.205     1.558    
+                         FDRE (Hold_FDRE_C_D)         0.046     1.604    u_bnn_top/u_datapath/r_fc3_logits_s3_reg[122]
+  -------------------------------------------------------------------
+                         required time                         -1.604    
+                         arrival time                           1.535    
+  -------------------------------------------------------------------
+                         slack                                 -0.069    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         bnn_clk
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { i_clk }
+
+Check Type        Corner  Lib Pin                         Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     <encrypted_cellview>/CLKARDCLK  n/a            1.355         10.000      8.645                u_bnn_top/u_parameter_memory/rom_b3/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_8SERIES.NO_BMM_INFO.SP.WIDE_PRIM18.ram/CLKARDCLK
+Low Pulse Width   Slow    <encrypted_cellview>/CLKARDCLK  n/a            0.542         5.000       4.458                u_bnn_top/u_parameter_memory/rom_b3/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_8SERIES.NO_BMM_INFO.SP.WIDE_PRIM18.ram/CLKARDCLK
+High Pulse Width  Slow    <encrypted_cellview>/CLKARDCLK  n/a            0.542         5.000       4.458                u_bnn_top/u_parameter_memory/rom_b3/U0/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_init.ram/DEVICE_8SERIES.NO_BMM_INFO.SP.WIDE_PRIM18.ram/CLKARDCLK
+
+
+

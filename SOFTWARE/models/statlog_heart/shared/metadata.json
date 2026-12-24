@@ -1,0 +1,51 @@
+{
+  "protocol": "binarized_network_training_v1",
+  "dataset": "statlog_heart",
+  "source_sha256": "8c62012c91966032db3131698e10251e7167dc0e631109fcc04ae37931dee050",
+  "seed": 42,
+  "test_fraction": 0.2,
+  "validation_fraction_of_train_pool": 0.15,
+  "fit_scope": "actual_train_only",
+  "features": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12"
+  ],
+  "labels": [
+    0,
+    1
+  ],
+  "gas_reference_sha256": null,
+  "split_order_sha256": "a10b566e5f2d0b5823f0d18875fe003717d1e1f8388e341711dcd3aed886c9e0",
+  "fingerprint": "9bd2d12731ecd9f565903fd0ac027a935b67b93ab7022515e652f353c11ad591",
+  "n_samples": 270,
+  "n_features": 13,
+  "n_classes": 2,
+  "train_samples": 183,
+  "val_samples": 33,
+  "test_samples": 54,
+  "exact_duplicate_rows": 0,
+  "train_class_counts": [
+    81,
+    102
+  ],
+  "val_class_counts": [
+    15,
+    18
+  ],
+  "test_class_counts": [
+    24,
+    30
+  ],
+  "sklearn_version": "1.6.1"
+}

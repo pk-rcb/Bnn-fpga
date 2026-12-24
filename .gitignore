@@ -1,0 +1,34 @@
+# Generated files (never commit)
+/reproduced/
+/HARDWARE/generated/
+/HARDWARE/reports/
+/HARDWARE/power_reports/
+/HARDWARE/build/
+/HARDWARE/logs/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.dcp
+*.wdb
+*.jou
+*.str
+*.bit
+*.xsa
+*.elf
+/SOFTWARE/datasets/**/*.csv
+!/SOFTWARE/datasets/dataset_metadata.csv
+*.pth
+!/SOFTWARE/models/gas/64-32/GAS_BNN_verified.pth
+.DS_Store
+Thumbs.db
+
+# Reconstructed historical Vivado project outputs
+/HARDWARE/GAS_Reference/build/
